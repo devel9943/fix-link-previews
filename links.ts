@@ -206,18 +206,22 @@ function clean(site: Site, query: string) {
 function stylePrefix(service: Service, to: string, style: Style) {
     const { styles } = service;
     if (!styles || to.split("/")[0].split(".").length !== 2) return "";
-    return styles[style] ?? styles.full ?? "";
+    // hasOwn: a tampered setting like "constructor" must not reach Object.prototype.
+    return (Object.hasOwn(styles, style) ? styles[style] : styles.full) ?? "";
 }
 
+// The setting is free text and ends up inside the link, so only a plain language code gets through.
+const LANG = /^[A-Za-z]{2,3}(?:[-_][A-Za-z]{2,4})?$/;
+
 function languageFor(service: Service, lang: string) {
-    if (!service.lang || !lang) return null;
+    if (!service.lang || !LANG.test(lang)) return null;
     const table = LANGUAGE_CODES[service.lang];
     if (Object.hasOwn(table, lang)) return table[lang];
     return service.lang === "pixiv" ? null : lang;
 }
 
 // A closing ")" or "." stays outside the link.
-const TAIL = /[.,!?:;'")\]}*_~]+$/, SUBDOMAIN = /^(?:www|m|mobile|old|new|web)\./, BLOG = /^[a-z0-9-]{1,32}$/;
+const TAIL = ".,!?:;'\")]}*_~", SUBDOMAIN =/^(?:www|m|mobile|old|new|web)\./, BLOG = /^[a-z0-9-]{1,32}$/;
 
 /** One link: the fixed address, or null when it isn't a post on a site being fixed. */
 export function fixLink(host: string, rest: string, opts: FixOptions): string | null {
@@ -231,7 +235,10 @@ export function fixLink(host: string, rest: string, opts: FixOptions): string | 
         if (!parent?.sub || !BLOG.test(bare.slice(0, dot))) return null;
         site = parent; blog = bare.slice(0, dot); key = "*." + bare.slice(dot + 1);
     }
-    const tail = TAIL.exec(rest), body = tail ? rest.slice(0, tail.index) : rest;
+    // A loop, not /[...]+$/: that regex takes quadratic time on a long run of punctuation and freezes Discord.
+    let end = rest.length;
+    while (end > 0 && TAIL.includes(rest[end - 1])) end--;
+    const body = rest.slice(0, end);
     const path = site.path instanceof RegExp ? site.path : site.path[key];
     if (!path?.test(body)) return null;
     const choice = opts.service(site);
@@ -265,7 +272,7 @@ export function fixLink(host: string, rest: string, opts: FixOptions): string | 
         const to = service.to[key].replace("*", blog);
         fixed = "https://" + stylePrefix(service, to, opts.style) + to + address;
     }
-    return fixed + (tail ? tail[0] : "");
+    return fixed + rest.slice(end);
 }
 
 // Code, escaped text and <links in angle brackets> (Discord's way to send a link without a preview) are left as written.

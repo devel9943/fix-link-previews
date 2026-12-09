@@ -19,6 +19,12 @@ Ported to Vencord/Equicord by devel9943 on 2026-12-08:
 - Translation takes a language code (`en`, `ja`, `zh-CN`, …). The original can also follow Discord's or your phone's language.
 - The original's settings screen (preview, counter, per-site sheets) is not included.
 
+## Security and privacy
+
+- The plugin only edits the text of messages you send or edit. It makes no network requests, has no dependencies, stores nothing and reads nothing else.
+- A link is rewritten only when its host is one of the listed sites. Lookalikes such as `x.com.evil.com` or `x.com@evil.com` are left alone, and the new host always comes from the built-in table. `links.test.mjs` checks this against 20,000 randomized messages, along with tampered settings and text built to be slow to process.
+- The embed services are third parties. Each one sees the links sent through it and, like any website, the IP address of anyone who opens them. Most send a browser on to the original post. EmbedEZ (Imgur, Newgrounds, Pinterest) and KKInstagram send it to a page of their own instead (checked 2026-12-08). Set a site to Off in the plugin settings if you don't want that.
+
 ## Install
 
 1. Build Vencord or Equicord from source (userplugins need a source build).
