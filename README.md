@@ -2,6 +2,9 @@
 
 A [Vencord](https://github.com/Vendicated/Vencord) / [Equicord](https://github.com/Equicord/Equicord) userplugin. Links to posts on X, Instagram, TikTok, Reddit, Bluesky, Threads, Tumblr, pixiv and more are rewritten to an embed service when you send or edit a message, so Discord shows the post. For example, `x.com/…/status/…` becomes `fixupx.com/…/status/…`. Share and tracking parameters are removed along the way. The plugin only changes the link text; it fetches nothing.
 
+> [!WARNING]
+> **This project is heavily vibecoded.** The port was written almost entirely by an AI (Claude), and I don't know TypeScript or JavaScript, so I can't review or debug the code myself. It has tests and works for me, but use it at your own risk.
+
 ## Credit
 
 **This is a port of the "Fix link previews" patch from [Venus Patches](https://github.com/VenusIsJaded/Venus-Patches) by [VenusIsJaded](https://github.com/VenusIsJaded).** The site list, embed services, tracking-parameter lists and link-rewriting logic are all theirs, taken from `patches/src/main/resources/venus/bootstrap.js` (commit [`987b7a2`](https://github.com/VenusIsJaded/Venus-Patches/blob/987b7a22d96d41a0ba80c060b485291e1c7bcc4b/patches/src/main/resources/venus/bootstrap.js)). Every service in it was picked and tested by VenusIsJaded against Discord's own link crawler. If you use Discord on Android, use their original.
