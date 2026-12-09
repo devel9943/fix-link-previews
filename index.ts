@@ -1,5 +1,8 @@
 /*
- * Fix link previews: a Vencord port of the Venus-Patches patch of the same name.
+ * FixLinkPreviews, a Vencord/Equicord port of "Fix link previews" from Venus Patches
+ * by VenusIsJaded: https://github.com/VenusIsJaded/Venus-Patches
+ * Ported by devel9943, 2026-12-08. Licensed under GPL-3.0, like the original: see LICENSE.
+ *
  * Links to posts on X, Instagram, TikTok, Reddit, Bluesky, Tumblr and more are rewritten to an embed service
  * (x.com -> fixupx.com, ...) when you send or edit, so Discord shows the post. Nothing is fetched.
  */
@@ -72,7 +75,8 @@ export default definePlugin({
     name: "FixLinkPreviews",
     description: "Links to X, Instagram, TikTok, Reddit, Bluesky, Tumblr and more show the post, through an embed service like FxTwitter, without tracking. Ported from Venus-Patches.",
     tags: ["Chat", "Utility"],
-    authors: [{ name: "VenusIsJaded", id: 0n }],
+    // VenusIsJaded wrote the original; devel9943 ported it.
+    authors: [{ name: "VenusIsJaded", id: 0n }, { name: "devel9943", id: 0n }],
     settings,
 
     onBeforeMessageSend(_, msg) {

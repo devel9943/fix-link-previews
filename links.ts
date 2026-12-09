@@ -1,5 +1,10 @@
 /*
- * Ported from Venus-Patches' "Fix link previews" (patches/src/main/resources/venus/bootstrap.js).
+ * FixLinkPreviews, a Vencord/Equicord port of "Fix link previews" from Venus Patches
+ * by VenusIsJaded: https://github.com/VenusIsJaded/Venus-Patches
+ * The site table, tracking lists and rewrite logic here are taken from Venus Patches'
+ * patches/src/main/resources/venus/bootstrap.js (commit 987b7a2) and adapted to TypeScript
+ * by devel9943, 2026-12-08. Licensed under GPL-3.0, like the original: see LICENSE.
+ *
  * Pure logic, no Vencord imports, so it can be tested with plain Node.
  */
 
