@@ -160,12 +160,13 @@ export const SITES: Site[] = [
             { id: "embedez", name: "EmbedEZ", to: { "pinterest.com": "pinterestez.com" } }]
     },
     // Discord shows Imgur's own pictures (i.imgur.com), but not posts and albums.
+    // Imgur and Newgrounds start off, unlike the original: EmbedEZ, their only service, sends a browser to its own page, not the post.
     {
-        id: "imgur", name: "Imgur", hosts: ["imgur.com"], path: /^\/(?:(?:gallery|a)\/[\w-]+|[A-Za-z0-9]{7}(?=$|[?#]))/, services: [
+        id: "imgur", name: "Imgur", off: true, hosts: ["imgur.com"], path: /^\/(?:(?:gallery|a)\/[\w-]+|[A-Za-z0-9]{7}(?=$|[?#]))/, services: [
             { id: "embedez", name: "EmbedEZ", to: { "imgur.com": "imgurez.com" } }]
     },
     {
-        id: "newgrounds", name: "Newgrounds", hosts: ["newgrounds.com"], path: /^\/(?:art\/view\/[\w-]+\/[\w-]+|portal\/view\/\d+)/, services: [
+        id: "newgrounds", name: "Newgrounds", off: true, hosts: ["newgrounds.com"], path: /^\/(?:art\/view\/[\w-]+\/[\w-]+|portal\/view\/\d+)/, services: [
             { id: "embedez", name: "EmbedEZ", to: { "newgrounds.com": "newgroundsez.com" } }]
     }
 ];

@@ -23,6 +23,9 @@ assert.equal(fix("https://staff.tumblr.com/post/123", { dark: false }), "https:/
 assert.equal(fix("https://www.pixiv.net/artworks/123", { lang: "en" }), "https://phixiv.net/en/artworks/123");
 assert.equal(fix("https://mastodon.social/@a/123", { service: () => "fxmastodon" }), "https://fxmas.to/mastodon.social/@a/123");
 assert.equal(fix("https://www.youtube.com/watch?v=dQw4w9WgXcQ"), "https://www.youtube.com/watch?v=dQw4w9WgXcQ"); // off by default
+// Imgur and Newgrounds are off by default too: EmbedEZ sends a browser to its own page, not the post.
+for (const text of ["https://imgur.com/gallery/abc1234", "https://www.newgrounds.com/portal/view/1"]) assert.equal(fix(text), text);
+assert.equal(fix("https://imgur.com/gallery/abc1234", { service: () => "embedez" }), "https://imgurez.com/gallery/abc1234");
 // Code, escapes and <suppressed> links are left alone.
 for (const text of ["`https://x.com/a/status/1`", "```\nhttps://x.com/a/status/1\n```", "<https://x.com/a/status/1>"]) assert.equal(fix(text), text);
 
